@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --blue: #395F9F;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.scroll-hide::-webkit-scrollbar {
+    display: none;
+}
+.scroll-hide{
+  scrollbar-width: none;    
+}
+
+
+textarea {
+    border: none;
+    outline: none; 
+    resize: none;
+}
+a{
+  cursor:pointer
+}
+button {
+  cursor:pointer;
+}
+
+@layer utilities {
+  .cl-internal-1dauvpw {
+    @apply hidden;
+  }
+  .cl-internal-1hp5nfqm {
+    @apply hidden;
+  }
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+  .seperator{
+    @apply w-px h-4 bg-gray-400;
+  }
+  .content-container {
+    @apply bg-white p-4 rounded-xl flex flex-col gap-3 shadow-md;
+  }
+  .menu {
+    @apply flex flex-col gap-5; 
+  }
+  .cl-internal-l2l775 {
+    @apply hidden;
+  }
+  .DevToast_toast__n7Gzd {
+    @apply hidden;
+  }
+}
