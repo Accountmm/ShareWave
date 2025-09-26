@@ -1,11 +1,24 @@
+'use server'
+
+import prisma from '@/lib/client'
 import Image from 'next/image'
 import { FC } from 'react'
 
 interface UserProfileProps {
-
+  username: string
 }
 
-const UserProfile: FC<UserProfileProps> = ({ }) => {
+const UserProfile: FC<UserProfileProps> = async ({ username }) => {
+
+
+  if (!username) return <h1>not found</h1> // ! You should redirect to 404 page 
+
+  const user = await prisma.user.findUnique({
+    where: { username: username }
+  })
+
+  console.log(user)
+
   return (
     <>
       <div className='flex flex-col items-center justify-center'>
